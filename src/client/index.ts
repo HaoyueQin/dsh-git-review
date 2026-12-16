@@ -15,15 +15,22 @@
  * same preference store feeds the tab, so a card edit and a toolbar flip
  * land in one place and both surfaces follow.
  *
- * Kernel contract: DeepSeek Harness >= 0.1.2-rc.1. The conversation.view
- * slot, the session-scope runtime shares and the settings card carry their
- * rc.1 shapes (re-verified unchanged through 0.2.0-rc.1 — re-verify per
- * new harness, same policy as dsh-diff-stat). The 0.1.6 diff moved
- * composer-only types into ui-conversation's contract/draft-editor.ts and
- * added the conversation.input.permission seat; neither is touched here,
- * and no host DOM class name or structural selector is relied on anywhere in
- * this plugin. Anchored on dsh-client-ui-layout for the optional global panel
- * Hook (0.1.5+) read through Partial<GlobalStandardProps>.
+ * Kernel contract: DeepSeek Harness 0.3.0-rc.2 (the running host; the
+ * supported range is declared in package.json `engines.dsh`). The
+ * conversation.view slot, the session-scope runtime shares and the settings
+ * card carry their current shapes — re-verified per new harness, same policy
+ * as dsh-diff-stat. The 0.1.6 diff moved composer-only types into
+ * ui-conversation's contract/draft-editor.ts and added the
+ * conversation.input.permission seat; neither is touched here, and no host DOM
+ * class name or structural selector is relied on anywhere in this plugin.
+ * Anchored on dsh-client-ui-layout for the optional global panel Hook (0.1.5+)
+ * read through Partial<GlobalStandardProps>.
+ *
+ * 0.2.3-alpha.2 moved the Web/Desktop clients to React 19 and made ui-slots /
+ * ui-primitives `immediately` dynamic plugin packages: client code now reads
+ * React 19 types (no global JSX namespace, `useRef` requires an argument) and
+ * may keep importing these packages by their root specifier, which the module
+ * table still resolves. Neither change touches a registration below.
  *
  * 0.1.6-alpha.2 retired the `settings.plugin.item` slot (the settings modal's
  * plugin-configuration cards) and moved plugin configuration to the Plugins
@@ -39,11 +46,12 @@
  * below picks whichever service this host provides (see the block before the
  * registrations).
  *
- * 0.2.0-rc.1 changed none of the seams this plugin consumes: the
+ * 0.3.0-rc.2 changed none of the seams this plugin consumes: the
  * conversation.view slot row, ui-slots' registration API, the settings
  * double seam, the webServer carrier and the platform module table are all
- * unchanged — its diff is conversation-flow internals (composer, input hub,
- * stop shortcut, window-drag recall), none consumed here.
+ * unchanged. Its own upgrade guides reach Computer Use and CUA build output
+ * only, so the 0.2.3-alpha.x series is where this plugin's adaptations land
+ * (React 19, the client packages' dynamic-plugin form).
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import type { ISessions } from '@deepseek-ai/dsh-api-session-controller/client'

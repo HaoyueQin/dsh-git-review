@@ -12,6 +12,7 @@
  * null means "HEAD / current branch".
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
+import type { ReactElement } from 'react'
 import type { GitCommitSummary, GitRefEntry } from '../contract.ts'
 import { OBJECT_ID_RE } from '../git-parse.ts'
 import { BranchIcon, CheckIcon, CommitIcon, PopupIcon, TagIcon } from './icons.tsx'
@@ -28,7 +29,7 @@ function shortHash(hash: string): string {
 }
 
 /** The icon + label of the current value (drives the trigger chip). */
-function valueLabel(value: string | null, refs: GitRefEntry[] | null, commits: GitCommitSummary[] | null, headLabel: string | null): { icon: JSX.Element; text: string } {
+function valueLabel(value: string | null, refs: GitRefEntry[] | null, commits: GitCommitSummary[] | null, headLabel: string | null): { icon: ReactElement; text: string } {
   if (value === null) return { icon: <BranchIcon />, text: headLabel ?? 'HEAD' }
   if (OBJECT_ID_RE.test(value)) {
     const commit = commits?.find(item => item.hash === value) ?? null
@@ -51,7 +52,7 @@ function GroupLabel({ children }: { children: string }) {
 function PickerItem({ selected, disabled, icon, name, meta, onPick, title }: {
   selected: boolean
   disabled?: boolean
-  icon: JSX.Element
+  icon: ReactElement
   name: string
   meta?: string
   onPick: () => void

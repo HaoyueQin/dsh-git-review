@@ -3548,7 +3548,7 @@ function DraftPopover({ items, useInput, inputActions, popRef, onRemove, onClear
   items: readonly CommentDraft[]
   useInput: NonNullable<SessionStandardProps['useInput']>
   inputActions: NonNullable<SessionStandardProps['inputActions']>
-  popRef: RefObject<HTMLDivElement>
+  popRef: RefObject<HTMLDivElement | null>
   onRemove: (index: number) => void
   onClear: () => void
   onClose: () => void

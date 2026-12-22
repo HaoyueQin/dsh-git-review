@@ -1,9 +1,10 @@
 // Static consistency checks the compilers cannot see (node scripts/check-meta.mjs):
 // CSS class references vs definitions (css-modules.d.ts is Record<string,
 // string, so tsc is blind to typos), dynamic locale keys vs dictionaries,
-// the cordis manifest vs package.json, the client inject list vs the build's
-// platform table, the prefs/schema field lock, and the ReviewView hook order
-// (no hooks past the non-ready early return). Requires Node >= 23.6.
+// the cordis manifest vs package.json, the DSH compatibility ranges, the
+// client inject list vs the build's platform table, the prefs/schema field
+// lock, and the ReviewView hook order (no hooks past the non-ready early
+// return). Requires Node >= 23.6.
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -67,6 +68,24 @@ const patchFile = pkg.dsh.bundle.patch.replace(/^\.\//, '')
 const patch = read(patchFile)
 assert.ok(patch.includes('id: ' + pkg.name), 'patch id matches package name')
 assert.ok(patch.includes("name: '" + pkg.name + "'"), 'patch name matches package name')
+
+// 3b. DSH compatibility: newer hosts read only engines.dsh, while hosts
+// older than 0.2.1-alpha.3 read the @deepseek-ai/dsh* peer ranges. Both
+// declarations must enumerate the same series, or one host generation
+// rejects a release the other allows. Keep the legacy arms too: the plugin's
+// built client code did not change, so dropping them would be a manifest-only
+// regression for the hosts they cover.
+const dshPeers = Object.entries(pkg.peerDependencies ?? {})
+  .filter(([name]) => name === '@deepseek-ai/dsh' || name.startsWith('@deepseek-ai/dsh-'))
+assert.ok(dshPeers.length > 0, 'expected at least one DSH peer dependency range')
+assert.equal(typeof pkg.engines?.dsh, 'string', 'engines.dsh must declare the supported DSH range')
+assert.ok(pkg.engines.dsh.length > 0, 'engines.dsh must not be empty')
+for (const [name, range] of dshPeers) {
+  assert.equal(range, pkg.engines.dsh, name + ' must mirror engines.dsh')
+}
+for (const arm of ['^0.1.2-rc.1', '^0.1.3-alpha.1', '^0.1.5-alpha.1', '^0.1.6-alpha.1', '^0.1.7-alpha.1', '^0.2.0-rc.1']) {
+  assert.ok(pkg.engines.dsh.includes(arm), 'engines.dsh must keep the legacy arm ' + arm)
+}
 
 // 4. Client inject list ⊆ the build's platform module table (a declared but
 //    unshared module would resolve to undefined at runtime).

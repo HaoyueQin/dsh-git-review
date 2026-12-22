@@ -15,7 +15,7 @@
  * same preference store feeds the tab, so a card edit and a toolbar flip
  * land in one place and both surfaces follow.
  *
- * Kernel contract: DeepSeek Harness 0.3.0-rc.2 (the running host; the
+ * Kernel contract: DeepSeek Harness 0.3.0-rc.4 (the running host; the
  * supported range is declared in package.json `engines.dsh`). The
  * conversation.view slot, the session-scope runtime shares and the settings
  * card carry their current shapes — re-verified per new harness, same policy
@@ -46,12 +46,18 @@
  * below picks whichever service this host provides (see the block before the
  * registrations).
  *
- * 0.3.0-rc.2 changed none of the seams this plugin consumes: the
- * conversation.view slot row, ui-slots' registration API, the settings
- * double seam, the webServer carrier and the platform module table are all
- * unchanged. Its own upgrade guides reach Computer Use and CUA build output
- * only, so the 0.2.3-alpha.x series is where this plugin's adaptations land
- * (React 19, the client packages' dynamic-plugin form).
+ * 0.3.0-rc.1 through 0.3.0-rc.4 changed none of the seams this plugin
+ * consumes: the conversation.view slot row, ui-slots' registration API, the
+ * settings double seam, the webServer carrier and the platform module table
+ * are all unchanged. Their own upgrade guides reach Computer Use and CUA
+ * build output only, so the 0.2.3-alpha.x series is where this plugin's
+ * adaptations land (React 19, the client packages' dynamic-plugin form).
+ *
+ * The 0.2.2-rc.2 client-module-metadata guide is deliberately not adopted
+ * yet: metadata-only CSS would drop styles on the pre-0.2.2-rc.2 hosts this
+ * plugin still supports, while the older self-injected style tag still
+ * loads on 0.3. DSH no longer removes that tag on disable or hot replace
+ * until a page reload; revisit when the legacy host floor is dropped.
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import type { ISessions } from '@deepseek-ai/dsh-api-session-controller/client'

@@ -23,9 +23,14 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  /* Composer overlay (0.4.0-alpha.2+): the shell no longer reads
+   * data-conversation-composer-overlay from a View; the View itself claims
+   * the full height and slides under the floating composer by this margin. */
+  z-index: 1;
+  flex: 1 1 0;
   overflow: hidden;
-  height: 100%;
   min-height: 0;
+  margin-block: 1px calc(-1 * var(--dsh-composer-height, 152px));
   width: 100%;
   box-sizing: border-box;
   color: var(--dsw-alias-label-primary);

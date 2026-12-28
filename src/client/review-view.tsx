@@ -2,11 +2,10 @@
  * The Review tab: workspace changes vs HEAD as a filterable file tree plus
  * per-file diffs, a commit-graph view, and the fenced git workbench. Writes
  * stay gated while an agent is running, because it may be mutating the
- * workspace while the tab is open. The view opts into the conversation
- * composer overlay
- * (data-conversation-composer-overlay) like the trajectory view: the shell
- * fixes the view's height and floats the input card over its bottom, so the
- * review→agent feedback loop stays one keystroke away.
+ * workspace while the tab is open. The view extends under the floating
+ * composer (the 0.4.0-alpha.2+ CSS contract: flex-fill + negative bottom
+ * margin on `.root`; the old data-conversation-composer-overlay attribute is
+ * ignored), so the review→agent feedback loop stays one keystroke away.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react'
 import type { RefObject } from 'react'
@@ -1940,7 +1939,7 @@ export function ReviewView({ cwd: injectedCwd, sessionId, sessionsList, settings
     return <CenteredState t={t} status={status} onRetry={refresh} />
   }
   return (
-    <div ref={rootRef} tabIndex={-1} onKeyDown={onRootKeyDown} className={css.root} data-conversation-composer-overlay="">
+    <div ref={rootRef} tabIndex={-1} onKeyDown={onRootKeyDown} className={css.root}>
       {/* One wrapping row, single-line-first: every control is flex:none
           except the search box, which grows into spare width and shrinks
           down to its min-width before the row wraps — so wide views read
@@ -3357,7 +3356,7 @@ function NotRepoView({ cwd, root, t, onDidInit, openApps, useInput, inputActions
   }
   const syntheticFile: ChangedFile | null = selected !== null ? { path: selected, x: '?', y: '?', added: 0, deleted: 0, binary: content.kind === 'binary', untracked: true } : null
   return (
-    <div className={css.root} data-conversation-composer-overlay="">
+    <div className={css.root}>
       <header className={css.toolbar} data-git-review-toolbar="">
         <div className={css.toolbarRow}>
           <span className={css.emptyTitle} style={{ fontSize: 14 }}>{t('state.notRepo.title')}</span>
@@ -3528,7 +3527,7 @@ function CenteredState({ status, t, onRetry }: { status: Exclude<StatusState, { 
       ? t('state.hostUnavailable')
       : (t('state.error') + ': ' + status.message)
   return (
-    <div className={css.root + ' ' + css.centered} data-conversation-composer-overlay="">
+    <div className={css.root + ' ' + css.centered}>
       <div className={css.emptyTitle}>{message}</div>
       <button type="button" className={css.toolBtn} onClick={onRetry}>
         <RefreshIcon />

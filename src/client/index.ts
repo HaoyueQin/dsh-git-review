@@ -15,7 +15,7 @@
  * same preference store feeds the tab, so a card edit and a toolbar flip
  * land in one place and both surfaces follow.
  *
- * Kernel contract: DeepSeek Harness 0.3.0-rc.4 (the running host; the
+ * Kernel contract: DeepSeek Harness 0.4.0-rc.1 (the running host; the
  * supported range is declared in package.json `engines.dsh`). The
  * conversation.view slot, the session-scope runtime shares and the settings
  * card carry their current shapes — re-verified per new harness, same policy
@@ -52,6 +52,16 @@
  * are all unchanged. Their own upgrade guides reach Computer Use and CUA
  * build output only, so the 0.2.3-alpha.x series is where this plugin's
  * adaptations land (React 19, the client packages' dynamic-plugin form).
+ *
+ * 0.4.0-rc.1 also leaves every seam this plugin consumes intact: the ui-slots
+ * and dsh-settings type contracts are identical, ui-layout only adds optional
+ * `instant` parameters to the right-panel actions, ui-conversation keeps
+ * `InputState.draft` and `InputActions.setDraft` (trigger-only types moved to
+ * dsh-client-input-trigger and are re-exported), session-controller swaps
+ * `search` for `searchStream` (unused here) and adds an optional
+ * `SessionSnapshot.cwd`, and `MarkdownLabels` gains an optional
+ * `textInteractionSource`. All four inject modules still declare `platform:
+ * web`. The manifest-only range bump is what unblocks the 0.4 host.
  *
  * The 0.2.2-rc.2 client-module-metadata guide is deliberately not adopted
  * yet: metadata-only CSS would drop styles on the pre-0.2.2-rc.2 hosts this
